@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  /* Farm Minerals inspired palette */
+  --color-cream: #fffbf7;
+  --color-beige: #f4ede6;
+  --color-beige-dark: #eae0d5;
+  --color-main-green: #404f1d;
+  --color-green-mid: #596a33;
+  --color-heading: #636f3d;
+  --color-olive: #7c914c;
+  --color-sage: #7a835f;
+  --color-moss: #4e5538;
+  --color-text-body: #55523f;
+  --color-text-muted: #8b8674;
+  --font-sans: var(--font-manrope);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 145, 76, 0.4) transparent;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-text-body);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(124, 145, 76, 0.25);
+  color: #404f1d;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(38, 46, 20, 0.25) 0%,
+    rgba(38, 46, 20, 0.45) 55%,
+    rgba(38, 46, 20, 0.65) 100%
+  );
+}
+
+.nav-solid {
+  background: rgba(255, 251, 247, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(64, 79, 29, 0.08);
 }
